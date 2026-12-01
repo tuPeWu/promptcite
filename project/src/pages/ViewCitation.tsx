@@ -31,9 +31,9 @@ const ViewCitation = () => {
       const img = new Image();
 
       img.onload = async () => {
-        // Export at 3x resolution, including the QR quiet zone and caption.
-        canvas.width = img.width * 3;
-        canvas.height = img.height * 3;
+        // Use the display dimensions for clipboard pasting in Word and PowerPoint.
+        canvas.width = img.width;
+        canvas.height = img.height;
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
         // Try modern clipboard API first

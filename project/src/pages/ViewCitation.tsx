@@ -192,10 +192,11 @@ const ViewCitation = () => {
           </h2>
           <div className="flex flex-col items-center">
             <div ref={qrRef} className="bg-white p-4 rounded-lg shadow-sm mb-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width={200} height={228} viewBox="0 0 200 228" role="img" aria-label="PromptCite.com QR code">
-                <rect width={200} height={228} fill="white" />
+              <svg xmlns="http://www.w3.org/2000/svg" width={200} height={245} viewBox="0 0 200 245" role="img" aria-label="Scan to read the full prompt at PromptCite.com">
+                <rect width={200} height={245} fill="white" />
                 <QRCodeSVG value={`${window.location.origin}/cite/${id}`} size={200} level="H" includeMargin />
-                <text x={100} y={216} textAnchor="middle" fontFamily="Arial, sans-serif" fontSize={14} fill="black">PromptCite.com</text>
+                <text x={100} y={213} textAnchor="middle" fontFamily="Arial, sans-serif" fontSize={12} fill="black">Scan to read the full prompt</text>
+                <text x={100} y={231} textAnchor="middle" fontFamily="Arial, sans-serif" fontSize={15} fontWeight={600} fill="black">PromptCite.com</text>
               </svg>
             </div>
             <button

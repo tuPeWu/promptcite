@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Search, Edit2, Trash2 } from 'lucide-react';
 import { useAuth0 } from '@auth0/auth0-react';
 import { db } from '../firebase';
@@ -8,27 +8,33 @@ import { useNavigate } from 'react-router-dom';
 const MyPrompts = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [userPrompts, setUserPrompts] = useState<any[]>([]);
+  const [loadError, setLoadError] = useState(false);
+  const [loading, setLoading] = useState(true);
   const { user, isAuthenticated } = useAuth0();
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchPrompts = async () => {
-      if (!user) return;
+      if (!user?.sub) return;
+      setLoading(true);
+      setLoadError(false);
+      setUserPrompts([]);
 
       try {
         const q = query(
           collection(db, 'prompts'),
-          where('userId', '==', user.sub),
-          where('deleted', '!=', true)
+          where('userId', '==', user.sub)
         );
         const querySnapshot = await getDocs(q);
-        const prompts = querySnapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
+        const prompts = querySnapshot.docs
+          .filter((doc) => doc.data().deleted !== true)
+          .map((doc) => ({ ...doc.data(), id: doc.id }));
         setUserPrompts(prompts);
       } catch (err) {
         console.error('❌ Error fetching prompts:', err);
+        setLoadError(true);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -36,7 +42,9 @@ const MyPrompts = () => {
   }, [isAuthenticated, user]);
 
   const filteredPrompts = userPrompts.filter((prompt) =>
-    prompt.citation?.toLowerCase().includes(searchTerm.toLowerCase())
+    [prompt.citation, prompt.prompt, prompt.author].some((value) =>
+      typeof value === 'string' && value.toLowerCase().includes(searchTerm.toLowerCase())
+    ) || !searchTerm.trim()
   );
 
   const handleEdit = (id: string) => {
@@ -121,7 +129,9 @@ const MyPrompts = () => {
           </div>
         ))}
 
-        {filteredPrompts.length === 0 && (
+        {loading && <div role="status" className="text-center py-12 text-gray-500">Loading prompts…</div>}
+        {loadError && <div role="alert" className="text-center py-12 text-red-600">Unable to load prompts. Please refresh the page and try again.</div>}
+        {!loading && !loadError && filteredPrompts.length === 0 && (
           <div className="text-center py-12 text-gray-500">
             No prompts found. Start generating some citations!
           </div>

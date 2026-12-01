@@ -28,7 +28,20 @@ const MyPrompts = () => {
         const querySnapshot = await getDocs(q);
         const prompts = querySnapshot.docs
           .filter((doc) => doc.data().deleted !== true)
-          .map((doc) => ({ ...doc.data(), id: doc.id }));
+          .map((doc) => ({ ...doc.data(), id: doc.id } as { id: string; createdAt?: unknown; date?: unknown }))
+          .sort((a, b) => {
+            // Prefer actual creation time; fall back to the citation date for legacy records.
+            const time = (prompt: { createdAt?: unknown; date?: unknown }) => {
+              if (prompt.createdAt instanceof Timestamp) return prompt.createdAt.toMillis();
+              const value = typeof prompt.createdAt === 'string'
+                ? Date.parse(prompt.createdAt)
+                : NaN;
+              if (Number.isFinite(value)) return value;
+              const fallback = typeof prompt.date === 'string' ? Date.parse(prompt.date) : NaN;
+              return Number.isFinite(fallback) ? fallback : 0;
+            };
+            return time(b) - time(a) || a.id.localeCompare(b.id);
+          });
         setUserPrompts(prompts);
       } catch (err) {
         console.error('❌ Error fetching prompts:', err);

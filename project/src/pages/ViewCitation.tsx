@@ -31,9 +31,10 @@ const ViewCitation = () => {
       const img = new Image();
 
       img.onload = async () => {
-        canvas.width = img.width;
-        canvas.height = img.height;
-        ctx.drawImage(img, 0, 0);
+        // Export at 3x resolution, including the QR quiet zone and caption.
+        canvas.width = img.width * 3;
+        canvas.height = img.height * 3;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
         // Try modern clipboard API first
         try {
@@ -191,9 +192,12 @@ const ViewCitation = () => {
           </h2>
           <div className="flex flex-col items-center">
             <div ref={qrRef} className="bg-white p-4 rounded-lg shadow-sm mb-2">
-              <QRCodeSVG value={`${window.location.origin}/cite/${id}`} size={200} level="H" />
+              <svg xmlns="http://www.w3.org/2000/svg" width={200} height={228} viewBox="0 0 200 228" role="img" aria-label="PromptCite.com QR code">
+                <rect width={200} height={228} fill="white" />
+                <QRCodeSVG value={`${window.location.origin}/cite/${id}`} size={200} level="H" includeMargin />
+                <text x={100} y={216} textAnchor="middle" fontFamily="Arial, sans-serif" fontSize={14} fill="black">PromptCite.com</text>
+              </svg>
             </div>
-            <p className="text-sm font-medium text-gray-700 mb-4">promptcite.com</p>
             <button
               onClick={copyQRCode}
               className="px-4 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition-colors"

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HumanTech 2026 presentation and references: Own Your Prompt — Learn how to protect your AI-assisted work.">
+  <title>HumanTech 2026 — PromptCite</title>
+  <style>
+    :root{color-scheme:light;--ink:#17212b;--muted:#526171;--line:#dce4e8;--paper:#f5f8f8;--card:#fff;--brand:#087f8c;--brand-dark:#075d69;--soft:#e6f4f3}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:var(--brand-dark);text-decoration-thickness:1px;text-underline-offset:3px}
+    a:hover{color:#03434b}
+    .topbar{background:#fff;border-bottom:1px solid var(--line)}
+    .topbar-inner{max-width:1120px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .brand{font-weight:750;font-size:1.1rem;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+    .brand span{color:var(--brand)}
+    .back{font-size:.95rem;text-decoration:none}
+    main{max-width:1120px;margin:0 auto;padding:54px 24px 80px}
+    .eyebrow{margin:0 0 12px;color:var(--brand-dark);font-size:.82rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+    h1{max-width:780px;margin:0;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.04;letter-spacing:-.055em}
+    .subtitle{max-width:760px;margin:18px 0 8px;font-size:clamp(1.15rem,2.4vw,1.55rem);line-height:1.35;color:#344454}
+    .byline{margin:18px 0 34px;color:var(--muted)}
+    .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0 28px}
+    .tile{display:flex;min-height:180px;flex-direction:column;align-items:flex-start;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 8px 26px rgba(13,50,59,.045);text-decoration:none;color:inherit;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    .tile:hover{transform:translateY(-2px);border-color:#8fc9ca;box-shadow:0 12px 30px rgba(13,50,59,.09);color:inherit}
+    .tile-kicker{display:flex;align-items:center;gap:10px;color:var(--brand-dark);font-size:.86rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+    .tile-icon{display:grid;width:36px;height:36px;place-items:center;border-radius:11px;background:var(--soft);font-size:1.1rem}
+    .tile h2{margin:14px 0 4px;font-size:1.5rem;line-height:1.2;letter-spacing:-.025em}
+    .tile p{margin:0;color:var(--muted)}
+    .tile-action{margin-top:auto;padding-top:16px;font-weight:700;color:var(--brand-dark)}
+    .panel{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(20px,4vw,34px);box-shadow:0 8px 26px rgba(13,50,59,.04)}
+    .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+    h2.section-title{margin:0;font-size:clamp(1.65rem,3vw,2.15rem);line-height:1.2;letter-spacing:-.035em}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border-radius:10px;background:var(--brand);color:white;text-decoration:none;font-weight:700;white-space:nowrap}
+    .button:hover{background:var(--brand-dark);color:#fff}
+    .pdf-frame{width:100%;height:min(78vh,900px);min-height:440px;border:1px solid var(--line);border-radius:12px;background:#eef2f4}
+    .pdf-note{margin:12px 0 0;color:var(--muted);font-size:.92rem}
+    .bibliography{margin-top:30px}
+    .intro{margin:10px 0 26px;color:var(--muted)}
+    .resource-group{padding:24px 0;border-top:1px solid var(--line)}
+    .resource-group h3{margin:0 0 12px;font-size:1.18rem;line-height:1.35}
+    .resource-group ol,.resource-group ul{margin:0;padding-left:1.45rem}
+    .resource-group li{margin:.48rem 0;padding-left:.2rem}
+    .site-footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+    @media(max-width:680px){main{padding:38px 18px 56px}.topbar-inner{padding:14px 18px}.tiles{grid-template-columns:1fr}.tile{min-height:165px}.panel-head{flex-direction:column}.pdf-frame{height:68vh;min-height:390px}.button{white-space:normal}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://promptcite.com/" aria-label="PromptCite home">Prompt<span>Cite</span></a>
+      <a class="back" href="https://promptcite.com/">Back to PromptCite</a>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">HumanTech 2026</p>
+    <h1>Own Your Prompt</h1>
+    <p class="subtitle">Learn how to protect your AI-assisted work</p>
+    <p class="byline"><strong>dr hab. Paweł Wolski, prof. AS</strong> · Head of UX Lab · Academy of Art in Szczecin</p>
+
+    <nav class="tiles" aria-label="HumanTech 2026 materials">
+      <a class="tile" href="#presentation">
+        <span class="tile-kicker"><span class="tile-icon" aria-hidden="true">▤</span> Material 01</span>
+        <h2>Prezentacja</h2>
+        <p>Otwórz prezentację „Own Your Prompt” w podglądzie PDF.</p>
+        <span class="tile-action">Przejdź do prezentacji</span>
+      </a>
+      <a class="tile" href="#bibliography">
+        <span class="tile-kicker"><span class="tile-icon" aria-hidden="true">§</span> Material 02</span>
+        <h2>Bibliografia</h2>
+        <p>References, legal sources, cases, tools and audiovisual materials.</p>
+        <span class="tile-action">Przejdź do bibliografii</span>
+      </a>
+    </nav>
+
+    <section class="panel" id="presentation" aria-labelledby="presentation-title">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">HumanTech 2026</p>
+          <h2 class="section-title" id="presentation-title">Prezentacja</h2>
+        </div>
+        <a class="button" href="/HumanTech2026_Presentation.pdf" target="_blank" rel="noopener">Otwórz lub pobierz PDF</a>
+      </div>
+      <iframe class="pdf-frame" src="/HumanTech2026_Presentation.pdf#view=FitH" title="Own Your Prompt — HumanTech 2026 presentation"></iframe>
+      <p class="pdf-note">70 slajdów · PDF · Otwórz plik w nowej karcie, jeśli podgląd nie wyświetla się w przeglądarce.</p>
+    </section>
+
+    <section class="panel bibliography" id="bibliography" aria-labelledby="bibliography-title">
+      <p class="eyebrow">Materials and sources</p>
+      <h2 class="section-title" id="bibliography-title">References &amp; Resources</h2>
+      <p class="intro">Sources accompanying the HumanTech 2026 presentation “Own Your Prompt”.</p>
+
+      <section class="resource-group"><h3>1. Legal Framework</h3><ul>
+        <li>Regulation (EU) 2024/1689 — Artificial Intelligence Act (AI Act). <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li>
+        <li>Directive (EU) 2019/790 — Copyright in the Digital Single Market (DSM Directive). <a href="https://eur-lex.europa.eu/eli/dir/2019/790/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li>
+        <li>Berne Convention for the Protection of Literary and Artistic Works. <a href="https://www.wipo.int/wipolex/en/text/283693" target="_blank" rel="noopener">WIPO</a>.</li>
+        <li>Copyright Law of the People’s Republic of China (2020).</li>
+        <li>U.S. Copyright Office. <em>Copyright and Artificial Intelligence, Part 2: Copyrightability</em> (2025). <a href="https://www.copyright.gov/ai/" target="_blank" rel="noopener">copyright.gov/ai</a>.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>2. Case Law — European Union</h3><ul>
+        <li><em>Infopaq International A/S v. Danske Dagblades Forening</em>, C-5/08, CJEU, 16 July 2009.</li>
+        <li><em>Eva-Maria Painer v. Standard VerlagsGmbH and Others</em>, C-145/10, CJEU, 1 December 2011.</li>
+        <li><em>Cofemel v. G-Star Raw</em>, C-683/17, CJEU, 12 September 2019.</li>
+        <li><em>Š. v. Taubel Legal</em>, 10 C 13/2023, Municipal Court in Prague, 11 October 2023.</li>
+        <li>Higher Regional Court of Düsseldorf, 20 W 2/26, 2 April 2026.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>3. Case Law — China</h3><ul>
+        <li><em>Li Yunkai v. Liu Yuanchun</em>, Beijing Internet Court, 27 November 2023, (2023) Jing 0491 Min Chu No. 11279.</li>
+        <li><em>Lin Chen v. Hangzhou Gauss Inflatable Technology Co., Ltd. and Changshu Qinhong Real Estate Development Co., Ltd.</em>, Changshu People’s Court, 18 October 2024, (2024) Su 0581 Min Chu No. 6697.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>4. Case Law &amp; Copyright Decisions — United States</h3><ul>
+        <li><em>Thaler v. Perlmutter</em>, 687 F. Supp. 3d 140 (2023).</li>
+        <li>U.S. Copyright Office. <em>Zarya of the Dawn</em>, 21 February 2023.</li>
+        <li>U.S. Copyright Review Board. <em>Théâtre D’opéra Spatial</em>, 5 September 2023.</li>
+        <li>U.S. Copyright Review Board. <em>A Recent Entrance to Paradise</em>, 14 February 2022.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>5. Historical and Theoretical Background</h3><ul>
+        <li>Barthes, Roland. “The Death of the Author.” <em>Aspen</em>, no. 5–6, 1967.</li>
+        <li><em>Burrow-Giles Lithographic Co. v. Sarony</em>, 111 U.S. 53 (1884).</li>
+        <li>Sarony, Napoleon. <em>Oscar Wilde No. 18</em>, 1882.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>6. Academic Literature and Reports</h3><ul>
+        <li>Lin, Xi. “Protecting AI-Generated Images as Works of Fine Art in China: Magnifying the Legacy of Art to Copyright.” <em>Law, Technology and Humans</em> 7(1), 2025, pp. 107–126. <a href="https://doi.org/10.5204/lthj.3825" target="_blank" rel="noopener">DOI: 10.5204/lthj.3825</a>.</li>
+        <li>Hugenholtz, P. Bernt, and João Pedro Quintais. “Copyright and Artificial Creation: Does EU Copyright Law Protect AI-Assisted Output?” <em>IIC</em> 52, 2021, pp. 1190–1216. <a href="https://doi.org/10.1007/s40319-021-01115-0" target="_blank" rel="noopener">DOI: 10.1007/s40319-021-01115-0</a>.</li>
+        <li>European Commission. <em>Trends and Developments in Artificial Intelligence: Challenges to the Intellectual Property Rights Framework</em>. 2020.</li>
+        <li>Polish Agency for Enterprise Development (PARP). <em>Oferta handlowa jako utwór w kontekście przepisów dotyczących sztucznej inteligencji</em>. <a href="https://www.parp.gov.pl/component/content/article/90704%3Aoferta-handlowa-jako-utwor-w-kontekscie-przepisow-dotyczacych-sztucznej-inteligencji" target="_blank" rel="noopener">parp.gov.pl</a>.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>7. Authorship, Attribution &amp; AI Disclosure Standards</h3><ul>
+        <li>GAIDeT — Generative AI Delegation Taxonomy (2025).</li>
+        <li>CRediT — Contributor Roles Taxonomy, ANSI/NISO Z39.104-2022. <a href="https://credit.niso.org" target="_blank" rel="noopener">credit.niso.org</a>.</li>
+        <li>NIST — AI Use Taxonomy. <a href="https://www.nist.gov" target="_blank" rel="noopener">nist.gov</a>.</li>
+        <li>C2PA — Coalition for Content Provenance and Authenticity. <a href="https://c2pa.org" target="_blank" rel="noopener">c2pa.org</a>.</li>
+        <li>Content Credentials. <a href="https://contentcredentials.org" target="_blank" rel="noopener">contentcredentials.org</a>.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>8. AI Detection Tools</h3><ul>
+        <li>Grammarly AI Detector. <a href="https://www.grammarly.com/ai-detector" target="_blank" rel="noopener">grammarly.com/ai-detector</a>.</li>
+        <li>IsThisAIWritten — AI-generated text detection. <a href="https://isthisaiwritten.com" target="_blank" rel="noopener">isthisaiwritten.com</a>.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>9. Prompt Documentation &amp; AI Disclosure Tools</h3><ul>
+        <li>PromptCite — Prompt documentation, attribution and citation. <a href="https://promptcite.com" target="_blank" rel="noopener">promptcite.com</a>.</li>
+        <li>EcoPrompt — Environmental impact assessment of prompts. <a href="https://promptcite.com" target="_blank" rel="noopener">promptcite.com</a>.</li>
+        <li>GAIDeT Declaration Generator — Structured disclosure of AI delegation.</li>
+        <li>ChatGPT Shared Links — Documentation and sharing of AI conversations. <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>10. Generative AI &amp; Creative Tools</h3><ul>
+        <li>OpenAI — ChatGPT. <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>.</li>
+        <li>Midjourney. <a href="https://www.midjourney.com" target="_blank" rel="noopener">midjourney.com</a>.</li>
+        <li>Stability AI — Stable Diffusion. <a href="https://stability.ai" target="_blank" rel="noopener">stability.ai</a>.</li>
+        <li>Adobe Photoshop. <a href="https://www.adobe.com/products/photoshop.html" target="_blank" rel="noopener">adobe.com/products/photoshop.html</a>.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>11. Patents, Artificial Intelligence &amp; Inventorship</h3><ul>
+        <li>Thaler, Stephen L. — DABUS (Device for the Autonomous Bootstrapping of Unified Sentience).</li>
+        <li>DABUS. <em>Food Container</em>, South African patent, 2021.</li>
+        <li>World Intellectual Property Organization (WIPO). <a href="https://www.wipo.int" target="_blank" rel="noopener">wipo.int</a>.</li>
+        <li>Turing, Alan M. “Computing Machinery and Intelligence.” <em>Mind</em> 59(236), 1950, pp. 433–460. <a href="https://doi.org/10.1093/mind/LIX.236.433" target="_blank" rel="noopener">DOI: 10.1093/mind/LIX.236.433</a>.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>12. Visual and Audiovisual Sources</h3><ul>
+        <li>Khan Academy. <a href="https://pl.khanacademy.org/humanities/medieval-world/medieval-book/making-medieval-book/a/the-work-of-the-scribe" target="_blank" rel="noopener">The Work of the Scribe</a>.</li>
+        <li>Friedel, Adam de. <a href="https://picryl.com/media/lord-byron-friedel-adam-de-1830-b22982" target="_blank" rel="noopener">Lord Byron</a>, 1830. PICRYL.</li>
+        <li>The Telegraph. <a href="https://www.telegraph.co.uk/books/what-to-read/roland-barthes-centenary-death-of-the-author/" target="_blank" rel="noopener">Roland Barthes — Centenary</a>.</li>
+        <li>Copyright Alliance. <a href="https://copyrightalliance.org/creative-technologist-kent-keirsey-creator-spotlight/" target="_blank" rel="noopener">Creative Technologist Kent Keirsey — Creator Spotlight</a>.</li>
+        <li>Beijing Internet Court. <a href="https://english.bjinternetcourt.gov.cn/pdf/BeijingInternetCourtCivilJudgment112792023.pdf" target="_blank" rel="noopener">Li v. Liu — Civil Judgment, English Translation</a>.</li>
+        <li>CCTV / Bilibili — Video footage of the <em>Li v. Liu</em> copyright trial, 2023.</li>
+        <li>YouTube — <a href="https://www.youtube.com/watch?v=IuygOYZ1Ngo" target="_blank" rel="noopener">IuygOYZ1Ngo</a>.</li>
+        <li>YouTube — <a href="https://www.youtube.com/watch?v=H4gIIjUGOhY" target="_blank" rel="noopener">H4gIIjUGOhY</a>.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>13. Online Archives &amp; Legal Databases</h3><ul>
+        <li>EUR-Lex — <a href="https://eur-lex.europa.eu" target="_blank" rel="noopener">eur-lex.europa.eu</a>.</li>
+        <li>CURIA — <a href="https://curia.europa.eu" target="_blank" rel="noopener">curia.europa.eu</a>.</li>
+        <li>WIPO Lex — <a href="https://www.wipo.int/wipolex" target="_blank" rel="noopener">wipo.int/wipolex</a>.</li>
+        <li>U.S. Copyright Office — <a href="https://www.copyright.gov" target="_blank" rel="noopener">copyright.gov</a>.</li>
+        <li>Internet Archive / Wayback Machine — <a href="https://web.archive.org" target="_blank" rel="noopener">web.archive.org</a>.</li>
+        <li>Common Crawl — <a href="https://commoncrawl.org" target="_blank" rel="noopener">commoncrawl.org</a>.</li>
+      </ul></section>
+
+      <section class="resource-group"><h3>14. Additional References from the Seminar Outline</h3><ul>
+        <li>Suchikova, Y., Tsybuliak, N., Teixeira da Silva, J. A., and Nazarovets, S. “GAIDeT (Generative AI Delegation Taxonomy): A Taxonomy for Humans to Delegate Tasks to Generative Artificial Intelligence in Scientific Research and Publishing.” <em>Accountability in Research</em> 33(3), 2026. First published online: 8 August 2025. <a href="https://doi.org/10.1080/08989621.2025.2544331" target="_blank" rel="noopener">DOI: 10.1080/08989621.2025.2544331</a>.</li>
+        <li>GAIDeT Declaration Generator — <a href="https://panbibliotekar.github.io/gaidet-declaration/" target="_blank" rel="noopener">panbibliotekar.github.io/gaidet-declaration</a>.</li>
+        <li>IsThisAIWritten — <a href="https://isthisaiwritten.com" target="_blank" rel="noopener">isthisaiwritten.com</a>.</li>
+        <li>NIST. <em>AI Use Taxonomy</em>. <a href="https://doi.org/10.6028/NIST.AI.200-1" target="_blank" rel="noopener">DOI: 10.6028/NIST.AI.200-1</a>.</li>
+        <li>Amtsgericht München, 13 February 2026, 142 C 9786/25. <a href="https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-1513" target="_blank" rel="noopener">Full judgment</a>.</li>
+        <li>Corte di Cassazione. <em>The Scent of the Night</em>, No. 1107/2023.</li>
+        <li>Shupe, Elisa. <em>AI Machinations</em>. U.S. Copyright Office registration case, 2024.</li>
+        <li>OpenAI. <em>Europe Terms of Use</em>. <a href="https://openai.com/policies/eu-terms-of-use/" target="_blank" rel="noopener">openai.com/policies/eu-terms-of-use</a>.</li>
+        <li><em>The Next Rembrandt</em> (2016). <a href="https://www.nextrembrandt.com" target="_blank" rel="noopener">nextrembrandt.com</a>.</li>
+      </ul></section>
+    </section>
+    <footer class="site-footer">HumanTech 2026 · <a href="https://promptcite.com/">PromptCite.com</a></footer>
+  </main>
+</body>
+</html>

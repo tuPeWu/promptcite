@@ -56,6 +56,14 @@ const Header: React.FC = () => {
                 {t('nav.promptPrint')}
               </Link>
             </li>
+            <li className="!ml-2">
+              <a
+                href="/humantech2026/"
+                className="inline-flex items-center border-l-2 border-teal-400 bg-slate-50 px-2 py-1 text-sm font-normal text-gray-500 transition-colors hover:bg-teal-50 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:bg-gray-700/60 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white dark:focus-visible:ring-offset-gray-800"
+              >
+                HumanTech2026
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -142,6 +150,14 @@ const Header: React.FC = () => {
             >
               {t('nav.promptPrint')}
             </Link>
+
+            <a
+              href="/humantech2026/"
+              className="ml-1 block border-l-2 border-teal-400 bg-slate-50 px-2 py-2 text-sm font-normal text-gray-500 transition-colors hover:bg-teal-50 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:bg-gray-700/60 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white dark:focus-visible:ring-offset-gray-800"
+              onClick={closeMenu}
+            >
+              HumanTech2026
+            </a>
 
             {/* Mobile Language Switcher */}
             <div className="flex items-center space-x-4 px-3 py-2">
